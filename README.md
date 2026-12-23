@@ -385,16 +385,16 @@ Native commands such as `go test ./...`, `golangci-lint run`, and `go build ./..
 run directly on the host. Existing Make helpers preserve those native workflows.
 `make check` is the isolated automation entry point.
 
-| Command                          | Description                                                     |
-| -------------------------------- | --------------------------------------------------------------- |
-| `make check`                     | Run lint, race tests, and release-platform builds in containers |
-| `make build`                     | Build `./gog` natively                                          |
-| `make test`                      | Run native tests with the race detector and coverage            |
-| `make coverage`                  | Run native tests and report coverage                            |
-| `make lint`                      | Run native golangci-lint configuration and source checks        |
-| `make fmt`                       | Rewrite source with the native golangci-lint formatter          |
-| `make clean`                     | Run `go clean`, and remove `dist/` and `coverage.txt`           |
-| `make install`, `make uninstall` | Copy to `/usr/local/bin` and remove it. Both use sudo           |
+| Command                          | Description                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------- |
+| `make check`                     | Run lint, a Prettier format check, race tests, and release-platform builds in containers |
+| `make build`                     | Build `./gog` natively                                                                   |
+| `make test`                      | Run native tests with the race detector and coverage                                     |
+| `make coverage`                  | Run native tests and report coverage                                                     |
+| `make lint`                      | Run native golangci-lint configuration and source checks                                 |
+| `make fmt`                       | Rewrite source with the native golangci-lint formatter                                   |
+| `make clean`                     | Run `go clean`, and remove `dist/` and `coverage.txt`                                    |
+| `make install`, `make uninstall` | Copy to `/usr/local/bin` and remove it. Both use sudo                                    |
 
 The automation gate requires Docker and Make. It runs the native commands in
 stock Go, lint, release, Node and ShellCheck containers. Dependencies are installed

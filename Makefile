@@ -37,7 +37,7 @@ coverage: test
 fmt:
 	golangci-lint fmt
 
-# lint: golangci-lint, both of its commands. CI's Lint job also runs
+# lint: golangci-lint, both of its commands. CI's Lint job also runs Prettier,
 # markdownlint and `goreleaser check`, which need tooling this repository does
 # not otherwise ask for, so they are left to CI.
 #
