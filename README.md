@@ -19,10 +19,10 @@ Archives are published on the
 [releases page](https://github.com/andornaut/gog/releases): one per tagged
 version, plus a `dev` release rebuilt on every push to `main`.
 
-| Platform | Asset |
-| --- | --- |
-| Linux x86_64 | `gog_linux_x86_64.tar.gz` |
-| Linux arm64 | `gog_linux_arm64.tar.gz` |
+| Platform            | Asset                     |
+| ------------------- | ------------------------- |
+| Linux x86_64        | `gog_linux_x86_64.tar.gz` |
+| Linux arm64         | `gog_linux_arm64.tar.gz`  |
 | macOS Apple Silicon | `gog_darwin_arm64.tar.gz` |
 
 The archive also carries `LICENSE` and `README.md` at the top level, so name
@@ -64,27 +64,27 @@ gog apply
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `gog add <paths>...` | Copy paths into the repository, link them back, and stage them |
-| `gog apply` | Link the repository's contents to the filesystem |
-| `gog ls` | Print the paths the repository holds |
-| `gog rm <paths>...` | Restore paths as ordinary files and untrack them |
-| `gog git ...` | Run git in the repository's directory |
-| `gog repository add <name> [url]` | Create a repository, by clone if a URL is given |
-| `gog repository default` | Print the default repository |
-| `gog repository ls` | Print every repository |
-| `gog repository rm <name>` | Restore what the repository holds, then delete it |
+| Command                           | Description                                                    |
+| --------------------------------- | -------------------------------------------------------------- |
+| `gog add <paths>...`              | Copy paths into the repository, link them back, and stage them |
+| `gog apply`                       | Link the repository's contents to the filesystem               |
+| `gog ls`                          | Print the paths the repository holds                           |
+| `gog rm <paths>...`               | Restore paths as ordinary files and untrack them               |
+| `gog git ...`                     | Run git in the repository's directory                          |
+| `gog repository add <name> [url]` | Create a repository, by clone if a URL is given                |
+| `gog repository default`          | Print the default repository                                   |
+| `gog repository ls`               | Print every repository                                         |
+| `gog repository rm <name>`        | Restore what the repository holds, then delete it              |
 
-| Flag | Commands | Description |
-| --- | --- | --- |
-| `-r, --repository NAME` | `add`, `apply`, `ls`, `rm`, `git` | Repository to use. A unique prefix of the name is accepted |
-| `-s, --status` | `ls` | Print what applying would do to each path |
-| `--path` | `repository default`, `repository ls` | Print paths instead of names |
-| `--force` | `add` | Take a path over from the repository that manages it |
-| `--force` | `apply` | Replace links that another repository made |
-| `--force` | `repository rm` | Delete even if the repository holds work that no remote has |
-| `--version` | `gog` | Print the version |
+| Flag                    | Commands                              | Description                                                 |
+| ----------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| `-r, --repository NAME` | `add`, `apply`, `ls`, `rm`, `git`     | Repository to use. A unique prefix of the name is accepted  |
+| `-s, --status`          | `ls`                                  | Print what applying would do to each path                   |
+| `--path`                | `repository default`, `repository ls` | Print paths instead of names                                |
+| `--force`               | `add`                                 | Take a path over from the repository that manages it        |
+| `--force`               | `apply`                               | Replace links that another repository made                  |
+| `--force`               | `repository rm`                       | Delete even if the repository holds work that no remote has |
+| `--version`             | `gog`                                 | Print the version                                           |
 
 A short flag means the same thing in every tool that has it, so `--path`,
 `--force` and `--version` are spelled out: `-p`, `-f` and `-v` each mean
@@ -126,13 +126,13 @@ counts as none, and `gog add` refuses to write through it.
 
 ### What gog manages
 
-| Kind | Given to `gog add` | Found inside an added directory |
-| --- | --- | --- |
-| File, directory | Added | Added |
-| Symbolic link | Refused, names its target instead | Skipped, with a warning |
-| Path another repository manages | Refused unless `--force` | Skipped, with a warning |
-| Named pipe, socket, device node | Refused | Skipped, with a warning |
-| A nested repository's `.git` | Refused | Skipped, with a warning |
+| Kind                            | Given to `gog add`                | Found inside an added directory |
+| ------------------------------- | --------------------------------- | ------------------------------- |
+| File, directory                 | Added                             | Added                           |
+| Symbolic link                   | Refused, names its target instead | Skipped, with a warning         |
+| Path another repository manages | Refused unless `--force`          | Skipped, with a warning         |
+| Named pipe, socket, device node | Refused                           | Skipped, with a warning         |
+| A nested repository's `.git`    | Refused                           | Skipped, with a warning         |
 
 - A symbolic link that gog created, one whose own target is in gog's data
   directory, is followed, so a path the repository already holds can be added
@@ -246,13 +246,13 @@ conflict /home/example/.gitconfig
 stale    /home/example/.old
 ```
 
-| State | What `gog apply` would do |
-| --- | --- |
-| `linked` | Nothing. The link is already there |
-| `missing` | Link it. Nothing is at that path |
-| `replace` | Discard what is there, then link it |
-| `conflict` | Report it and leave it alone |
-| `stale` | Report it and leave it alone. It links to a file the repository no longer holds |
+| State      | What `gog apply` would do                                                       |
+| ---------- | ------------------------------------------------------------------------------- |
+| `linked`   | Nothing. The link is already there                                              |
+| `missing`  | Link it. Nothing is at that path                                                |
+| `replace`  | Discard what is there, then link it                                             |
+| `conflict` | Report it and leave it alone                                                    |
+| `stale`    | Report it and leave it alone. It links to a file the repository no longer holds |
 
 A path whose name holds a newline, a tab or another character that is not
 printable is printed with that character escaped, as `\n` or `\x1b`, here and in
@@ -323,18 +323,18 @@ Error: refusing to remove dotfiles: it holds 1 commit that no remote has and 2 u
 
 ### Output
 
-| Stream | Carries |
-| --- | --- |
-| stdout | What a caller consumes: everything `git`, `ls`, `repository ls` and `repository default` print |
+| Stream | Carries                                                                                                                                                                            |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| stdout | What a caller consumes: everything `git`, `ls`, `repository ls` and `repository default` print                                                                                     |
 | stderr | What gog did and what went wrong: the `Repository:`, `Linked:`, `Restored:`, `Skipped:`, `Added repository:` and `Removed repository:` lines, and `Note:`, `Warning:` and `Error:` |
 
 So `gog ls | xargs` and `gog apply > log` each carry one kind of thing.
 
-| Code | Meaning |
-| --- | --- |
-| 0 | It worked |
-| 1 | It failed |
-| 2 | It was typed wrong: no command, an unknown command or flag, or a missing or extra operand |
+| Code | Meaning                                                                                   |
+| ---- | ----------------------------------------------------------------------------------------- |
+| 0    | It worked                                                                                 |
+| 1    | It failed                                                                                 |
+| 2    | It was typed wrong: no command, an unknown command or flag, or a missing or extra operand |
 
 A wrong invocation prints the usage that would have been right; a command that
 ran and failed does not. `gog --help` writes help to stdout and reports success.
@@ -357,10 +357,10 @@ done
 
 `$HOME` must name a directory that exists.
 
-| Variable | Description |
-| --- | --- |
-| `GOG_DEFAULT_REPOSITORY_NAME` | Repository to use when `-r` is not given. Default: the first repository, which `gog repository default` prints |
-| `GOG_HOME` | Where gog stores repositories, as an absolute path. Default: `${XDG_DATA_HOME}/gog` if that is absolute, otherwise `${HOME}/.local/share/gog` |
+| Variable                      | Description                                                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GOG_DEFAULT_REPOSITORY_NAME` | Repository to use when `-r` is not given. Default: the first repository, which `gog repository default` prints                                |
+| `GOG_HOME`                    | Where gog stores repositories, as an absolute path. Default: `${XDG_DATA_HOME}/gog` if that is absolute, otherwise `${HOME}/.local/share/gog` |
 
 Every path a repository holds under `root/` is linked. To keep a file out of the
 linked tree, keep it out of the repository, or store it beside `root/` where
@@ -385,16 +385,16 @@ Native commands such as `go test ./...`, `golangci-lint run`, and `go build ./..
 run directly on the host. Existing Make helpers preserve those native workflows.
 `make check` is the isolated automation entry point.
 
-| Command | Description |
-| --- | --- |
-| `make check` | Run lint, race tests, and release-platform builds in containers |
-| `make build` | Build `./gog` natively |
-| `make test` | Run native tests with the race detector and coverage |
-| `make coverage` | Run native tests and report coverage |
-| `make lint` | Run native golangci-lint configuration and source checks |
-| `make fmt` | Rewrite source with the native golangci-lint formatter |
-| `make clean` | Run `go clean`, and remove `dist/` and `coverage.txt` |
-| `make install`, `make uninstall` | Copy to `/usr/local/bin` and remove it. Both use sudo |
+| Command                          | Description                                                     |
+| -------------------------------- | --------------------------------------------------------------- |
+| `make check`                     | Run lint, race tests, and release-platform builds in containers |
+| `make build`                     | Build `./gog` natively                                          |
+| `make test`                      | Run native tests with the race detector and coverage            |
+| `make coverage`                  | Run native tests and report coverage                            |
+| `make lint`                      | Run native golangci-lint configuration and source checks        |
+| `make fmt`                       | Rewrite source with the native golangci-lint formatter          |
+| `make clean`                     | Run `go clean`, and remove `dist/` and `coverage.txt`           |
+| `make install`, `make uninstall` | Copy to `/usr/local/bin` and remove it. Both use sudo           |
 
 The automation gate requires Docker and Make. It runs the native commands in
 stock Go, lint, release, Node and ShellCheck containers. Dependencies are installed
