@@ -56,6 +56,19 @@ GO_IMAGE := golang:$(shell awk '$$1 == "go" {print $$2; exit}' go.mod)
 export GO_IMAGE
 export CHECK_TIMEOUT_SECONDS CHECK_MEMORY CHECK_SCRATCH_SIZE CHECK_WORK_SIZE CHECK_TMP_SIZE
 
-.PHONY: check
+.PHONY: check check-build check-test check-lint
 check:
 	@./tests/container/check-stock
+
+## check-build, check-test and check-lint run the isolated subsets that CI
+## invokes through Make. The native build, test and lint targets above run on
+## the host, so CI reaches the containers through these rather than calling the
+## isolation helper directly.
+check-build:
+	@./tests/container/check-stock build
+
+check-test:
+	@./tests/container/check-stock test
+
+check-lint:
+	@./tests/container/check-stock lint
